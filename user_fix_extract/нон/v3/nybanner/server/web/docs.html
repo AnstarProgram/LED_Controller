@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NYBanner 3.0 — инструкция</title>
+<style>
+:root{
+  --bg:#070B14;--surface:#111A2C;--surface2:#0C1422;--line:#1E2B45;
+  --text:#EAF0FF;--text2:#B9C7E6;--muted:#7C8DB5;--muted2:#5A6B91;
+  --accent:#22D3A6;--accent2:#12A67F;--violet:#7C6CFF;--danger:#FF6B6B;--warn:#FFC857;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(900px 500px at 10% -5%,rgba(34,211,166,.13),transparent 60%),
+    radial-gradient(800px 500px at 100% 0%,rgba(124,108,255,.14),transparent 55%),
+    var(--bg);
+  background-attachment:fixed;color:var(--text);line-height:1.65;
+  -webkit-font-smoothing:antialiased;font-size:14.5px;
+}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{
+  position:sticky;top:0;z-index:40;backdrop-filter:blur(16px);
+  background:rgba(7,11,20,.8);border-bottom:1px solid var(--line);
+}
+.hbar{display:flex;align-items:center;gap:12px;padding:12px 0}
+.logo{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;
+  background:linear-gradient(135deg,var(--accent),var(--violet));
+  box-shadow:0 8px 22px -10px rgba(34,211,166,.8)}
+.brand{font-size:15px;font-weight:700;letter-spacing:-.2px;line-height:1.2}
+.brand small{display:block;font-size:10.5px;font-weight:500;color:var(--muted2);letter-spacing:.4px}
+.spacer{flex:1}
+header a{text-decoration:none}
+.hbtn{padding:8px 14px;font-size:12.5px;font-weight:650;font-family:inherit;cursor:pointer;
+  color:var(--text);background:var(--surface2);border:1px solid var(--line);border-radius:9px}
+
+.hero{padding:36px 0 8px}
+.hero h1{font-size:clamp(25px,5vw,36px);margin:0 0 12px;letter-spacing:-.9px;line-height:1.15}
+.hero p{color:var(--muted);font-size:15.5px;margin:0;max-width:640px;line-height:1.65}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{padding:6px 13px;border-radius:99px;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted)}
+.chip b{color:var(--accent)}
+
+.card{background:linear-gradient(180deg,var(--surface),var(--surface2));
+  border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;
+  box-shadow:0 18px 50px -28px rgba(0,0,0,.95)}
+.card h2{font-size:18px;margin:0 0 4px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+.card h2 .n{width:27px;height:27px;border-radius:8px;flex:0 0 auto;display:grid;place-items:center;
+  font-size:12.5px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--violet));color:#04150F}
+.card h3{font-size:14.5px;margin:20px 0 8px;color:#C9D6F5}
+.card p{margin:10px 0;color:var(--text2)}
+.card .lead{color:var(--muted);font-size:13px;margin:0 0 6px}
+ul,ol{margin:11px 0;padding-left:21px;color:var(--text2)}
+li{margin:6px 0}
+b,strong{color:#fff;font-weight:650}
+code{background:#080D18;border:1px solid #1A2740;padding:2px 6px;border-radius:5px;
+  font-size:.9em;font-family:ui-monospace,"SF Mono",Consolas,monospace;color:#9BF5D6}
+pre{background:#080D18;border:1px solid #1A2740;border-radius:11px;padding:15px;
+  overflow-x:auto;font-size:12.5px;line-height:1.65;margin:13px 0;
+  font-family:ui-monospace,"SF Mono",Consolas,monospace;color:#A8E6D0}
+pre::-webkit-scrollbar{height:7px}
+pre::-webkit-scrollbar-thumb{background:#243354;border-radius:4px}
+
+.note,.warn,.ok{display:flex;gap:11px;padding:13px 15px;border-radius:11px;
+  margin:13px 0;font-size:13px;line-height:1.6}
+.note{background:rgba(124,108,255,.11);border:1px solid rgba(124,108,255,.33);color:#CDC5FF}
+.warn{background:rgba(255,200,87,.09);border:1px solid rgba(255,200,87,.34);color:#FFE0A0}
+.ok{background:rgba(34,211,166,.09);border:1px solid rgba(34,211,166,.33);color:#9BF5D6}
+.note .i,.warn .i,.ok .i{flex:0 0 auto;font-size:15px;line-height:1.4}
+
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+th,td{padding:10px 11px;text-align:left;border-bottom:1px solid #16203A}
+th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+td{color:var(--text2)}
+tr:last-child td{border-bottom:0}
+
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px;margin:14px 0}
+.toc a{display:flex;align-items:center;gap:9px;padding:11px 13px;border-radius:10px;
+  text-decoration:none;color:var(--text2);font-size:13px;font-weight:550;
+  border:1px solid var(--line);background:rgba(9,15,28,.6);transition:all .15s}
+.toc a:hover{border-color:rgba(34,211,166,.5);background:rgba(14,26,42,.9);color:#fff}
+.toc a span{width:21px;height:21px;border-radius:6px;display:grid;place-items:center;
+  font-size:10.5px;font-weight:800;background:rgba(34,211,166,.15);color:#8CF5CF;flex:0 0 auto}
+
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:13px;margin:11px 0}
+.kv dt{color:var(--muted);white-space:nowrap}
+.kv dd{margin:0;color:var(--text2)}
+
+.big{font-size:15px;color:#A9BAE0;line-height:1.8}
+
+footer{text-align:center;font-size:11.5px;color:var(--muted2);padding:30px 20px 12px;line-height:1.8}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted #2C3D62}
+footer a:hover{color:var(--accent)}
+
+@media(max-width:560px){
+  .card{padding:17px;border-radius:14px}
+  table{font-size:12px}
+  th,td{padding:8px 7px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <div class="logo">🎄</div>
+    <div class="brand">NYBanner<small>инструкция · v3.0</small></div>
+    <div class="spacer"></div>
+    <a href="/"><button class="hbtn">К управлению</button></a>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="hero">
+  <h1>Бегущая строка 8×96<br>на ESP32 и WS2812B</h1>
+  <p>Полный комплект: прошивка, сервер для Windows, сайт управления, приложение для телефона.
+     Настройка ленты по Bluetooth, календарь задач, обновление по Wi-Fi.</p>
+  <div class="chips">
+    <span class="chip">панели <b>3 × 32×8</b></span>
+    <span class="chip">экран <b>96 × 8</b></span>
+    <span class="chip">пикселей <b>768</b></span>
+    <span class="chip">питание <b>5 В</b></span>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Содержание</h2>
+  <div class="toc">
+    <a href="#s1"><span>1</span>Что понадобится</a>
+    <a href="#s2"><span>2</span>Схема подключения</a>
+    <a href="#s3"><span>3</span>Питание и безопасность</a>
+    <a href="#s4"><span>4</span>Прошивка ESP32</a>
+    <a href="#s5"><span>5</span>Настройка по Bluetooth</a>
+    <a href="#s6"><span>6</span>Сервер и первый вход</a>
+    <a href="#s7"><span>7</span>Управление лентой</a>
+    <a href="#s8"><span>8</span>Календарь задач</a>
+    <a href="#s9"><span>9</span>Код и команды</a>
+    <a href="#s10"><span>10</span>Обновление по Wi-Fi</a>
+    <a href="#s11"><span>11</span>Приложение Android</a>
+    <a href="#s12"><span>12</span>Если не работает</a>
+  </div>
+</div>
+
+<div class="card" id="s1">
+  <h2><span class="n">1</span>Что понадобится</h2>
+
+  <h3>Оборудование</h3>
+  <ul>
+    <li><b>ESP32 DevKit V1</b> — плата с Wi-Fi и Bluetooth.</li>
+    <li><b>3 матрицы WS2812B 32×8</b> — 768 пикселей.</li>
+    <li><b>Блок питания 5 В, 20 А</b>.</li>
+    <li><b>74AHCT125</b> — согласователь сигнала 3,3 → 5 В.</li>
+    <li>Резистор <b>330–470 Ом</b>, конденсаторы <b>100 нФ</b> и <b>1000 мкФ 10 В</b>.</li>
+    <li>Провода, клеммы, предохранители, корпус.</li>
+  </ul>
+
+  <h3>Программы</h3>
+  <table>
+    <tr><th>Что</th><th>Зачем</th></tr>
+    <tr><td><b>Arduino IDE</b></td><td>прошить ESP32</td></tr>
+    <tr><td><b>Windows</b></td><td>запустить NYBanner_Server.exe</td></tr>
+    <tr><td><b>Браузер</b></td><td>управление и настройка</td></tr>
+  </table>
+</div>
+
+<div class="card" id="s2">
+  <h2><span class="n">2</span>Схема подключения</h2>
+  <p class="lead">Данные идут <b>последовательно</b>, питание — <b>параллельно</b>.</p>
+
+  <h3>Линия данных</h3>
+  <div class="card" style="background:#080D18;margin:12px 0;padding:15px">
+<pre style="margin:0;border:0;padding:0">ESP32 GPIO18
+      │
+      ▼
+  74AHCT125   (питание +5 В, /OE на GND)
+      │
+  резистор 330–470 Ом
+      │
+   DIN панели 1
+   DOUT 1 ──► DIN панели 2
+   DOUT 2 ──► DIN панели 3
+   DOUT 3 — свободен</pre>
+  </div>
+
+  <h3>Питание</h3>
+  <div class="card" style="background:#080D18;margin:12px 0;padding:15px">
+<pre style="margin:0;border:0;padding:0">БП +5 В
+   ├── предохранитель ──► +5V панели 1
+   ├── предохранитель ──► +5V панели 2
+   └── предохранитель ──► +5V панели 3
+
+БП GND
+   ├──► GND панели 1
+   ├──► GND панели 2
+   ├──► GND панели 3
+   ├──► GND 74AHCT125
+   └──► GND ESP32   ← обязательно!</pre>
+  </div>
+
+  <h3>Конденсаторы</h3>
+  <ul>
+    <li><b>1000 мкФ</b> на вводе каждой панели: плюс к +5 В, минус к GND.</li>
+    <li><b>100 нФ</b> между контактами 14 (VCC) и 7 (GND) микросхемы.</li>
+  </ul>
+
+  <div class="warn">
+    <span class="i">⚠️</span>
+    <div>Не пропускайте питание трёх панелей через ESP32, макетную плату или
+        тонкие перемычки между панелями. Ток идёт напрямую от блока питания.</div>
+  </div>
+
+  <div class="warn">
+    <span class="i">⚡</span>
+    <div><b>220 В</b>, заземление и монтаж сетевой части блока питания доверьте
+        электрику. Ниже описана только низковольтная часть 5 В.</div>
+  </div>
+</div>
+
+<div class="card" id="s3">
+  <h2><span class="n">3</span>Питание и безопасность</h2>
+
+  <h3>Хватит ли 20 А?</h3>
+  <p>Оценка сверху для WS2812B — до 60 мА на пиксель при максимальном белом:</p>
+  <pre>768 пикселей × 0,060 А = 46 А</pre>
+  <p>Реальные панели обычно потребляют меньше, но рассчитывать на 20 А
+     для полностью белого экрана на полной яркости нельзя.</p>
+
+  <div class="ok">
+    <span class="i">✅</span>
+    <div>В прошивке яркость ограничена <b>160 из 255</b>, а потребление программно
+        ограничено <b>12 А</b>. Этого достаточно для текста на тёмном фоне.
+        Это расчётная защита, а не замена предохранителям.</div>
+  </div>
+
+  <h3>Правила</h3>
+  <ul>
+    <li>Начинайте с одной панели и низкой яркости.</li>
+    <li>Проверяйте нагрев проводов и клемм после 10 минут работы.</li>
+    <li>Не соединяйте одновременно microUSB и вывод 5V/VIN от блока питания.</li>
+    <li>Ставьте предохранитель на каждую ветвь питания.</li>
+  </ul>
+</div>
+
+<div class="card" id="s4">
+  <h2><span class="n">4</span>Прошивка ESP32</h2>
+
+  <h3>4.1. Arduino IDE</h3>
+  <ol>
+    <li><b>Файл → Настройки</b>, в «Дополнительные ссылки для менеджера плат»:
+      <pre>https://espressif.github.io/arduino-esp32/package_esp32_index.json</pre></li>
+    <li><b>Инструменты → Плата → Менеджер плат</b>, найдите <b>esp32</b>,
+        установите <i>esp32 by Espressif Systems</i>.</li>
+  </ol>
+
+  <h3>4.2. Библиотеки</h3>
+  <table>
+    <tr><th>Библиотека</th><th>Версия</th></tr>
+    <tr><td><b>FastLED</b></td><td>3.9.15 (проверено)</td></tr>
+    <tr><td><b>ArduinoJson</b></td><td>7.x (проверено 7.4.3)</td></tr>
+  </table>
+
+  <div class="warn">
+    <span class="i">⚠️</span>
+    <div>FastLED <b>3.10.x</b> даёт ошибку компоновки
+        <code>undefined reference to rgb_2_rgbw…</code>. Используйте <b>3.9.15</b>.</div>
+  </div>
+
+  <h3>4.3. Открыть скетч</h3>
+  <ol>
+    <li>Переименуйте <code>nybanner_esp32.txt</code> в <code>nybanner_esp32.ino</code>.</li>
+    <li>Папка должна называться так же: <code>nybanner_esp32/nybanner_esp32.ino</code>.</li>
+  </ol>
+
+  <h3>4.4. Настроить панели</h3>
+  <pre>#define PANEL_W      32      // ширина панели
+#define PANEL_H      8       // высота
+#define PANEL_COUNT  3       // сколько панелей
+#define DATA_PIN     18      // провод данных
+#define PANEL_MAP    MAP_SERPENTINE
+#define LED_ORDER    GRB</pre>
+
+  <h3>4.5. Прошить</h3>
+  <ol>
+    <li>Плата: <b>ESP32 Dev Module</b>.</li>
+    <li><b>Инструменты → Partition Scheme → Minimal SPIFFS</b>
+        (1.9 МБ приложение с OTA) — иначе прошивка не поместится.</li>
+    <li>Выберите COM-порт и нажмите <b>Загрузить</b>.</li>
+    <li>Если не грузится — зажмите <b>BOOT</b>, нажмите <b>RST</b>, отпустите BOOT.</li>
+  </ol>
+
+  <div class="ok">
+    <span class="i">✅</span>
+    <div>Проверено: скетч компилируется (ядро esp32 3.3.12).
+        Занимает 98% отведённого раздела — впритык, но работает.</div>
+  </div>
+</div>
+
+<div class="card" id="s5">
+  <h2><span class="n">5</span>Настройка по Bluetooth</h2>
+  <p>Самый быстрый способ: не нужна точка доступа и не нужен кабель.</p>
+
+  <dl class="kv">
+    <dt>Имя устройства</dt><dd><b>NY-BANNER</b></dd>
+    <dt>Пароль</dt><dd><b>1234</b></dd>
+    <dt>Протокол</dt><dd>Bluetooth Classic SPP (Serial Port)</dd>
+  </dl>
+
+  <h3>Порядок</h3>
+  <ol>
+    <li>Включите ленту. На панели появится <code>SETUP: BT NY-BANNER</code>.</li>
+    <li>На телефоне или ПК найдите Bluetooth-устройство <b>NY-BANNER</b>.</li>
+    <li>Спарьте, введите PIN <b>1234</b>.</li>
+    <li>Откройте любой терминал Bluetooth и отправьте строку:
+
+<pre>WIFI:ИмяСети|Пароль</pre>
+
+      Лента ответит:
+      <pre>OK wifi=ИмяСети ip=192.168.1.57</pre></li>
+    <li>Задайте адрес сервера:
+      <pre>SERVER:http://192.168.1.100:8080</pre></li>
+  </ol>
+
+  <div class="note">
+    <span class="i">💡</span>
+    <div>Все команды, которые понимает лента по HTTP, работают и по Bluetooth.
+        Можно даже показать текст без сети: <code>TEXT:С Новым годом!</code></div>
+  </div>
+
+  <h3>Если Bluetooth не подходит</h3>
+  <p>Через 25 секунд без Wi-Fi лента поднимает точку доступа
+     <b>NY-BANNER-SETUP</b>. Подключитесь к ней и откройте
+     <code>http://192.168.4.1</code> — там та же форма настроек.</p>
+</div>
+
+<div class="card" id="s6">
+  <h2><span class="n">6</span>Сервер и первый вход</h2>
+
+  <h3>6.1. Запуск</h3>
+  <ol>
+    <li>Скопируйте папку с программой на компьютер.</li>
+    <li>Запустите <b>NYBanner_Server.exe</b> двойным щелчком.</li>
+    <li>Браузер откроется автоматически.</li>
+  </ol>
+  <p>Если браузер не открылся, запустите EXE из командной строки — там будет адрес:</p>
+  <pre>Панель управления: http://192.168.1.100:8080/</pre>
+  <p>Сменить порт: <code>NYBanner_Server.exe 8090</code></p>
+
+  <h3>6.2. Вход</h3>
+  <dl class="kv">
+    <dt>Логин</dt><dd><b>SuperUser</b></dd>
+    <dt>Пароль</dt><dd><b>ShoolLampAdmin</b></dd>
+    <dt>PIN-код</dt><dd><b>2358</b></dd>
+  </dl>
+
+  <div class="warn">
+    <span class="i">⚠️</span>
+    <div>Смените пароль и PIN сразу после установки:<br>
+        пароль — в разделе «Настройки», PIN — в разделе «Настройки → PIN-код приложения»
+        (или «Аккаунты» для суперпользователя).</div>
+  </div>
+
+  <h3>6.3. Добавить ленту</h3>
+  <ol>
+    <li>Раздел <b>Управление</b> → <b>Найти ленты</b>.</li>
+    <li>Если не нашлась — <b>По IP-адресу</b>, введите адрес из шага 5.</li>
+  </ol>
+
+  <h3>Роли</h3>
+  <table>
+    <tr><th>Роль</th><th>Что может</th></tr>
+    <tr><td><b>СУПЕР</b></td><td>всё: ленты, календарь, код, обновления, аккаунты, PIN</td></tr>
+    <tr><td><b>ОПЕРАТОР</b></td><td>текст, календарь, код; без аккаунтов и обновлений</td></tr>
+  </table>
+  <p>Новый оператор создаётся в разделе <b>Аккаунты</b> (виден только суперпользователю).</p>
+</div>
+
+<div class="card" id="s7">
+  <h2><span class="n">7</span>Управление лентой</h2>
+
+  <h3>Отправить текст</h3>
+  <ol>
+    <li>Выберите ленту кнопкой <b>Выбрать</b>.</li>
+    <li>Введите текст, выберите эффект и скорость.</li>
+    <li><b>Показать сейчас</b> — сразу, или <b>В очередь</b> и
+        <b>Отправить очередь</b> — несколько сообщений по кругу.</li>
+  </ol>
+  <p>Внизу — предпросмотр 1:1: видно, как текст ляжет на экран 96×8.</p>
+
+  <h3>Эффекты</h3>
+  <table>
+    <tr><th>Эффект</th><th>Как выглядит</th></tr>
+    <tr><td><b>Белый</b></td><td>обычный белый текст</td></tr>
+    <tr><td><b>Гирлянда</b></td><td>красные и зелёные сегменты, мигают</td></tr>
+    <tr><td><b>Радуга</b></td><td>переливы по всей строке</td></tr>
+    <tr><td><b>Снег</b></td><td>холодный синеватый оттенок</td></tr>
+  </table>
+
+  <h3>Демо-режим</h3>
+  <p>Четыре сцены в памяти ленты. Работают без сервера и без Wi-Fi.
+     Если лента включилась без задания — демо стартует само.</p>
+
+  <h3>Яркость</h3>
+  <p>0–160. Выше 160 не принимается намеренно: защита блока питания.</p>
+</div>
+
+<div class="card" id="s8">
+  <h2><span class="n">8</span>Календарь задач</h2>
+  <p>Лента сама показывает нужный текст в заданное время — например,
+     поздравление каждое утро в 08:00 по будням.</p>
+
+  <h3>Создать задачу</h3>
+  <ol>
+    <li>Раздел <b>Календарь</b> → <b>Новая задача</b>.</li>
+    <li>Название, лента, время.</li>
+    <li>Отметьте дни недели.</li>
+    <li>Введите текст, выберите эффект и скорость.</li>
+    <li><b>Сохранить задачу</b>.</li>
+  </ol>
+
+  <p>Кнопка <b>Запустить</b> выполняет задачу немедленно, не дожидаясь времени.</p>
+
+  <div class="note">
+    <span class="i">💡</span>
+    <div>Задачи выполняет сервер. Если компьютер выключен — задача не сработает,
+        но лента продолжит показывать последний текст.</div>
+  </div>
+
+  <div class="warn">
+    <span class="i">⚠️</span>
+    <div>Время берётся с часов компьютера. Проверьте, что они выставлены верно.</div>
+  </div>
+</div>
+
+<div class="card" id="s9">
+  <h2><span class="n">9</span>Код и команды</h2>
+  <p>Раздел <b>Код</b> — быстрый способ отправить команды ленте, не заполняя формы.
+     Каждая строка — отдельная команда, выполняются по порядку.</p>
+
+  <pre>TEXT:С НОВЫМ ГОДОМ 2027!
+EFFECT:2
+SPEED:55
+BRIGHT:120</pre>
+
+  <p>Ctrl+Enter — отправить на ленту. Код можно сохранить под именем
+     и запускать повторно.</p>
+
+  <h3>Все команды</h3>
+  <table>
+    <tr><th>Команда</th><th>Действие</th></tr>
+    <tr><td><code>TEXT:привет</code></td><td>показать текст</td></tr>
+    <tr><td><code>EFFECT:0..3</code></td><td>сменить эффект</td></tr>
+    <tr><td><code>SPEED:60</code></td><td>скорость, пикс/с</td></tr>
+    <tr><td><code>BRIGHT:110</code></td><td>яркость 0..160</td></tr>
+    <tr><td><code>DEMO:1</code> / <code>DEMO:0</code></td><td>демо вкл/выкл</td></tr>
+    <tr><td><code>DEMON:2</code></td><td>сцена демо 0..3</td></tr>
+    <tr><td><code>PIN:4271</code></td><td>PIN ленты, 0000 — без пароля</td></tr>
+    <tr><td><code>NAME:Коридор</code></td><td>имя ленты</td></tr>
+    <tr><td><code>SERVER:http://…</code></td><td>адрес сервера</td></tr>
+    <tr><td><code>WIFI:ssid|pass</code></td><td>сменить Wi-Fi</td></tr>
+    <tr><td><code>OTA:http://…bin</code></td><td>обновить прошивку</td></tr>
+    <tr><td><code>STATUS</code></td><td>состояние</td></tr>
+    <tr><td><code>REBOOT</code></td><td>перезагрузка</td></tr>
+  </table>
+</div>
+
+<div class="card" id="s10">
+  <h2><span class="n">10</span>Обновление по Wi-Fi</h2>
+  <p>Прошивку можно обновить, не подключая ленту кабелем.</p>
+
+  <h3>Подготовка файла</h3>
+  <ol>
+    <li>В Arduino IDE: <b>Скетч → Экспорт бинарного файла</b>.</li>
+    <li>Возьмите <code>nybanner_esp32.ino.bin</code> из папки скетча.</li>
+    <li>Положите файл в папку <code>data/firmware/</code> рядом с EXE.</li>
+  </ol>
+
+  <h3>Загрузка на ленту</h3>
+  <ol>
+    <li>Раздел <b>Обновления</b>.</li>
+    <li>В «Каталог обновлений» добавьте запись: версия, название, ссылка
+        <code>http://IP-сервера:8080/firmware/файл.bin</code>.</li>
+    <li>Выберите ленту и нажмите <b>Загрузить на ленту</b>.</li>
+    <li>Лента скачает файл и перезагрузится. Около минуты.</li>
+  </ol>
+
+  <div class="warn">
+    <span class="i">⚠️</span>
+    <div>Не выключайте питание во время обновления. Лента отвечает командой
+        <code>OTA:…</code> только после успешной записи.</div>
+  </div>
+
+  <div class="note">
+    <span class="i">💡</span>
+    <div>Есть и второй путь — ArduinoOTA. После прошивки лента видна в Arduino IDE
+        в меню <b>Инструменты → Порт</b> как сетевой порт
+        <code>nybanner</code> (пароль <code>nybanner-ota</code>).</div>
+  </div>
+</div>
+
+<div class="card" id="s11">
+  <h2><span class="n">11</span>Приложение Android</h2>
+  <p>Файл <b>NYBanner.apk</b> в комплекте.</p>
+  <ol>
+    <li>Перекиньте APK на телефон.</li>
+    <li>Откройте и разрешите установку из неизвестных источников.</li>
+    <li>Введите адрес сервера, например <code>http://192.168.1.100:8080</code>.</li>
+    <li>Введите логин и пароль, нажмите <b>Войти</b>.</li>
+  </ol>
+  <p>Телефон должен быть в той же Wi-Fi сети, что и компьютер. Мобильный интернет не подойдёт.</p>
+</div>
+
+<div class="card" id="s12">
+  <h2><span class="n">12</span>Если не работает</h2>
+
+  <h3>Панель не светится</h3>
+  <ul>
+    <li>Проверьте 5 В на входе панели.</li>
+    <li>Земля ESP32 должна быть соединена с землёй блока питания.</li>
+    <li>Сигнал идёт в <b>DIN</b>, а не в DOUT.</li>
+  </ul>
+
+  <h3>Светится только первая панель</h3>
+  <p>Не соединён <code>DOUT → DIN</code> между панелями.</p>
+
+  <h3>Изображение перевёрнуто или рваное</h3>
+  <pre>#define PANEL_MAP MAP_STRAIGHT   // или MAP_VERTICAL</pre>
+  <p>Если панель стоит вверх ногами — <code>PANEL_FLIP_Y</code>
+     в <code>true</code>.</p>
+
+  <h3>Панели идут в обратном порядке</h3>
+  <pre>static const uint8_t PANEL_ORDER[PANEL_COUNT] = {2, 1, 0};</pre>
+
+  <h3>Красный и зелёный поменялись местами</h3>
+  <pre>#define LED_ORDER RGB</pre>
+
+  <h3>Прошивка не влезает</h3>
+  <p><b>Инструменты → Partition Scheme → Minimal SPIFFS</b> (1.9 МБ с OTA).</p>
+
+  <h3>Ошибка FastLED при компиляции</h3>
+  <p>Установите FastLED <b>3.9.15</b>.</p>
+
+  <h3>Лента не подключается к Wi-Fi</h3>
+  <ul>
+    <li>ESP32 не работает в сетях 5 ГГц — нужна 2,4 ГГц.</li>
+    <li>Проверьте пароль, он чувствителен к регистру.</li>
+    <li>Через 25 секунд поднимется точка доступа <b>NY-BANNER-SETUP</b>.</li>
+    <li>Или задайте сеть по Bluetooth: <code>WIFI:ssid|pass</code></li>
+  </ul>
+
+  <h3>EXE не запускается</h3>
+  <ul>
+    <li>Порт 8080 занят — запустите <code>NYBanner_Server.exe 8090</code>.</li>
+    <li>Брандмауэр блокирует — разрешите приложение в частной сети.</li>
+  </ul>
+
+  <h3>Неверный PIN-код</h3>
+  <p>PIN приложения (2358) и PIN ленты — разные вещи. PIN ленты
+     сбрасывается только на самой ленте или перепрошивкой.</p>
+</div>
+
+<footer>
+  NYBanner 3.0 · <a href="/">Панель управления</a> · инструкция по сборке и запуску<br>
+  LED-лента 8×96 · ESP32 · WS2812B · 768 пикселей
+</footer>
+
+</div>
+</body>
+</html>
