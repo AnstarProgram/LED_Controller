@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NYBanner Control</title>
+<style>
+:root{
+  --bg:#05080F;--card:rgba(20,28,48,.62);--card2:rgba(11,17,31,.86);
+  --line:rgba(120,150,220,.14);--line-hi:rgba(120,150,220,.28);
+  --text:#EDF2FF;--text2:#B7C5E4;--muted:#7889B0;--muted2:#4E5E82;
+  --accent:#2BE8B7;--accent2:#0FA97E;--violet:#7F6BFF;--pink:#FF6B9D;
+  --danger:#FF6B6B;--ok:#2BE8B7;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;min-height:100vh;padding:26px 18px;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--text);font-size:14px;line-height:1.55;
+  background:
+    radial-gradient(700px 480px at 12% -8%,rgba(43,232,183,.17),transparent 62%),
+    radial-gradient(620px 440px at 92% 6%,rgba(127,107,255,.19),transparent 58%),
+    radial-gradient(520px 400px at 58% 108%,rgba(255,107,157,.10),transparent 60%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+  display:grid;place-items:center;
+}
+.wrap{width:100%;max-width:520px;margin:0 auto}
+
+.head{text-align:center;margin-bottom:22px}
+.logo{
+  width:64px;height:64px;margin:0 auto 14px;border-radius:20px;
+  display:grid;place-items:center;font-size:30px;
+  background:linear-gradient(140deg,var(--accent),var(--violet) 62%,var(--pink));
+  box-shadow:0 18px 46px -14px rgba(43,232,183,.8);
+}
+h1{margin:0;font-size:22px;font-weight:750;letter-spacing:-.5px}
+.sub{margin:6px 0 0;color:var(--muted);font-size:12.5px}
+
+.card{
+  padding:20px;margin-bottom:13px;border-radius:20px;
+  background:linear-gradient(165deg,var(--card),var(--card2));
+  border:1px solid var(--line);
+  box-shadow:0 24px 60px -34px #000, inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter:blur(18px) saturate(140%);
+}
+
+/* карточка состояния */
+.state{
+  display:flex;align-items:center;gap:15px;padding:18px;border-radius:16px;
+  transition:all .3s;
+}
+.state.on{
+  background:linear-gradient(140deg,rgba(43,232,183,.15),rgba(43,232,183,.04));
+  border:1px solid rgba(43,232,183,.38);
+}
+.state.off{
+  background:linear-gradient(140deg,rgba(255,107,107,.12),rgba(255,107,107,.03));
+  border:1px solid rgba(255,107,107,.32);
+}
+.state-ico{
+  width:46px;height:46px;border-radius:14px;flex:0 0 auto;
+  display:grid;place-items:center;font-size:21px;
+}
+.state.on .state-ico{background:rgba(43,232,183,.2);color:#8CF5CF}
+.state.off .state-ico{background:rgba(255,107,107,.16);color:#FFB4B4}
+.state-txt{flex:1;min-width:0}
+.state-title{font-size:15.5px;font-weight:720;letter-spacing:-.2px}
+.state-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.pulse{
+  width:9px;height:9px;border-radius:50%;flex:0 0 auto;
+  background:var(--ok);box-shadow:0 0 0 0 rgba(43,232,183,.7);
+  animation:pulse 2s infinite;
+}
+.state.off .pulse{background:var(--danger);animation:none;box-shadow:none}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(43,232,183,.6)}
+  70%{box-shadow:0 0 0 12px rgba(43,232,183,0)}
+  100%{box-shadow:0 0 0 0 rgba(43,232,183,0)}
+}
+
+/* кнопки */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:14px 18px;margin-top:10px;
+  font-size:14px;font-weight:680;font-family:inherit;
+  color:var(--text);background:rgba(255,255,255,.04);
+  border:1px solid var(--line);border-radius:13px;
+  cursor:pointer;transition:all .15s;
+}
+.btn:hover:not(:disabled){background:rgba(255,255,255,.08);border-color:var(--line-hi)}
+.btn:active:not(:disabled){transform:scale(.985)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border:0;color:#02150F;box-shadow:0 14px 32px -18px rgba(43,232,183,1);
+}
+.btn-primary:hover:not(:disabled){filter:brightness(1.09)}
+.btn-danger{color:#FFB4B4;border-color:rgba(255,107,107,.32);background:rgba(255,107,107,.09)}
+.btn-danger:hover:not(:disabled){background:rgba(255,107,107,.18)}
+.btn-ghost{background:transparent}
+.btn-sm{padding:11px 14px;font-size:12.5px;margin-top:0}
+.row{display:flex;gap:9px}
+.row .btn{flex:1;margin-top:0}
+
+.label{
+  display:block;font-size:10.5px;font-weight:700;color:var(--muted);
+  letter-spacing:.75px;text-transform:uppercase;margin:0 0 6px;
+}
+input{
+  width:100%;padding:12px 14px;font-size:14px;font-family:inherit;
+  color:var(--text);background:rgba(6,10,20,.85);
+  border:1px solid var(--line);border-radius:11px;transition:all .16s;
+}
+input:focus{
+  outline:none;border-color:rgba(43,232,183,.62);
+  box-shadow:0 0 0 3.5px rgba(43,232,183,.13);
+}
+
+.kv{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;font-size:12.5px;margin:0}
+.kv dt{color:var(--muted);white-space:nowrap}
+.kv dd{margin:0;color:var(--text2);font-variant-numeric:tabular-nums}
+.mono{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:12px}
+
+h3{margin:0 0 12px;font-size:13px;font-weight:700;color:var(--muted);
+   letter-spacing:.65px;text-transform:uppercase}
+
+.msg{padding:11px 14px;border-radius:11px;font-size:12.5px;margin-top:12px;display:none;line-height:1.5}
+.msg.ok{display:block;background:rgba(43,232,183,.1);border:1px solid rgba(43,232,183,.32);color:#9BF5D6}
+.msg.err{display:block;background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.32);color:#FFB7B7}
+.msg.info{display:block;background:rgba(127,107,255,.11);border:1px solid rgba(127,107,255,.32);color:#C8C0FF}
+
+.foot{text-align:center;color:var(--muted2);font-size:11px;margin-top:16px;line-height:1.7}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div class="logo">🎄</div>
+    <h1>NYBanner Control</h1>
+    <p class="sub">Пульт управления сервером</p>
+  </div>
+
+  <!-- состояние -->
+  <div class="card" style="padding:14px">
+    <div class="state off" id="stateBox">
+      <div class="state-ico" id="stateIco">⏻</div>
+      <div class="state-txt">
+        <div class="state-title" id="stateTitle">Сервер остановлен</div>
+        <div class="state-sub" id="stateSub">нажмите «Запустить»</div>
+      </div>
+      <div class="pulse"></div>
+    </div>
+  </div>
+
+  <!-- управление -->
+  <div class="card">
+    <h3>Управление</h3>
+
+    <div id="startBlock">
+      <label class="label" for="portInput">Порт сервера</label>
+      <input id="portInput" type="number" min="1024" max="65535" value="8080">
+      <button class="btn btn-primary" id="btnStart">▶ Запустить сервер</button>
+    </div>
+
+    <div id="runBlock" class="hidden">
+      <button class="btn btn-primary" id="btnOpen">Панель управления</button>
+      <div class="row" style="margin-top:9px">
+        <button class="btn btn-sm" id="btnFolder">Папка данных</button>
+        <button class="btn btn-sm btn-danger" id="btnStop">⏻ Остановить</button>
+      </div>
+    </div>
+
+    <div id="mainMsg" class="msg"></div>
+  </div>
+
+  <!-- сведения -->
+  <div class="card">
+    <h3>Сведения</h3>
+    <dl class="kv">
+      <dt>Состояние</dt><dd id="kvState">остановлен</dd>
+      <dt>Порт</dt><dd id="kvPort">8080</dd>
+      <dt>PID</dt><dd id="kvPid">—</dd>
+      <dt>Работает</dt><dd id="kvUptime">—</dd>
+      <dt>Адрес для телефона</dt><dd id="kvIP" class="mono">—</dd>
+      <dt>Версия пульта</dt><dd id="kvVer">3.1</dd>
+    </dl>
+  </div>
+
+  <p class="foot">
+    Сервер и пульт — разные программы.<br>
+    Пульт можно закрыть, сервер продолжит работать.
+  </p>
+
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+
+let pollTimer = null;
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, {
+    headers: { "Content-Type": "application/json" },
+    ...opts,
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new Error((data && data.error) || ("HTTP " + res.status));
+  return data;
+}
+
+function showMsg(text, kind) {
+  const el = $("mainMsg");
+  el.textContent = text;
+  el.className = "msg " + (kind || "info");
+  if (kind === "ok") {
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.className = "msg"; }, 5000);
+  }
+}
+
+function fmtUptime(s) {
+  if (!s || s < 0) return "—";
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  if (h) return h + " ч " + m + " мин";
+  if (m) return m + " мин " + sec + " с";
+  return sec + " с";
+}
+
+async function refresh() {
+  try {
+    const s = await api("/api/status");
+    const on = s.running && s.reachable;
+
+    const box = $("stateBox");
+    box.className = "state " + (on ? "on" : "off");
+    $("stateIco").textContent = on ? "◉" : "⏻";
+    $("stateTitle").textContent = on ? "Сервер работает" : "Сервер остановлен";
+    $("stateSub").textContent = on
+      ? "http://" + s.localIP + ":" + s.port + "/"
+      : (s.running ? "запускается…" : "нажмите «Запустить»");
+
+    $("startBlock").classList.toggle("hidden", on);
+    $("runBlock").classList.toggle("hidden", !on);
+    $("btnStop").disabled = !s.running;
+
+    $("kvState").textContent = on ? "работает" : (s.running ? "запуск…" : "остановлен");
+    $("kvPort").textContent = s.port;
+    $("kvPid").textContent = s.pid || "—";
+    $("kvUptime").textContent = on ? fmtUptime(s.uptime) : "—";
+    $("kvIP").textContent = "http://" + s.localIP + ":" + s.port + "/";
+    $("kvVer").textContent = s.version;
+
+    if (!on && !s.running) $("portInput").value = s.port;
+  } catch (e) {
+    showMsg("Пульт потерял связь с сервером: " + e.message, "err");
+  }
+}
+
+$("btnStart").onclick = async () => {
+  const port = parseInt($("portInput").value, 10) || 8080;
+  $("btnStart").disabled = true;
+  showMsg("Запуск сервера на порту " + port + "…", "info");
+  try {
+    await api("/api/start", { method: "POST", body: JSON.stringify({ port }) });
+    showMsg("Сервер запускается. Подождите пару секунд.", "ok");
+    setTimeout(refresh, 900);
+    setTimeout(refresh, 2200);
+  } catch (e) {
+    showMsg(e.message, "err");
+  } finally {
+    $("btnStart").disabled = false;
+  }
+};
+
+$("btnStop").onclick = async () => {
+  if (!confirm("Остановить сервер?\n\nПанель управления станет недоступна.\nЛенты продолжат показывать последнее задание.")) return;
+
+  try {
+    await api("/api/stop", { method: "POST", body: "{}" });
+    showMsg("Сервер остановлен.", "ok");
+    refresh();
+  } catch (e) {
+    showMsg(e.message, "err");
+  }
+};
+
+$("btnOpen").onclick = async () => {
+  try {
+    const res = await api("/api/open", { method: "POST", body: "{}" });
+    showMsg("Открываю " + res.url, "ok");
+  } catch (e) {
+    showMsg(e.message, "err");
+  }
+};
+
+$("btnFolder").onclick = async () => {
+  try {
+    const res = await api("/api/openfolder", { method: "POST", body: "{}" });
+    showMsg("Открыта папка: " + res.path, "ok");
+  } catch (e) {
+    showMsg(e.message, "err");
+  }
+};
+
+refresh();
+pollTimer = setInterval(refresh, 3000);
+</script>
+</body>
+</html>

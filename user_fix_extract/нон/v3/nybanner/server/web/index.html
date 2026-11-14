@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NYBanner — управление лентой</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- ============================== ВХОД ============================== -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-glow"></div>
+  <div class="login-card">
+    <div class="login-logo">🎄</div>
+    <h1>NYBanner</h1>
+    <p class="login-sub">Система управления LED-лентой 8×96</p>
+
+    <div class="login-form">
+      <label for="lgUser">Логин</label>
+      <input id="lgUser" type="text" autocomplete="username" placeholder="SuperUser" value="SuperUser">
+
+      <label for="lgPass">Пароль</label>
+      <input id="lgPass" type="password" autocomplete="current-password" placeholder="••••••••">
+
+      <label for="lgPin">PIN-код приложения</label>
+      <input id="lgPin" type="password" inputmode="numeric" maxlength="4"
+             class="pin-field" placeholder="••••" value="2358">
+
+      <button class="btn btn-primary btn-block" id="btnLogin">Войти в систему</button>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+
+    <p class="login-foot">Доступ только для операторов школы</p>
+  </div>
+</div>
+
+<!-- ============================== ПОЛЬЗОВАТЕЛЬ ============================== -->
+<div id="app" class="app hidden">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand">
+      <div class="side-logo">🎄</div>
+      <div>
+        <div class="side-name">NYBanner</div>
+        <div class="side-ver">v3.0</div>
+      </div>
+    </div>
+
+    <nav class="side-nav">
+      <button class="nav-item active" data-view="control"><span>◈</span>Управление</button>
+      <button class="nav-item" data-view="schedule"><span>▤</span>Календарь</button>
+      <button class="nav-item" data-view="code"><span>⌘</span>Код</button>
+      <button class="nav-item" data-view="updates"><span>⇧</span>Обновления</button>
+      <button class="nav-item" data-view="settings"><span>⚙</span>Настройки</button>
+      <button class="nav-item super-only" data-view="accounts"><span>★</span>Аккаунты</button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="side-user">
+        <span class="avatar" id="userAvatar">S</span>
+        <div>
+          <div id="userName" class="side-uname">SuperUser</div>
+          <div id="userRole" class="side-urole">суперпользователь</div>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-block" id="btnLogout">Выйти</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="burger" id="burger">☰</button>
+      <h2 id="viewTitle">Управление</h2>
+      <div class="topbar-right">
+        <span id="srvState" class="badge badge-off"><i></i>проверка</span>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ======================= УПРАВЛЕНИЕ ======================= -->
+      <section class="view active" id="view-control">
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Ленты</h3>
+            <div class="card-actions">
+              <button class="btn btn-primary btn-sm" id="btnDiscover">Найти ленты</button>
+              <button class="btn btn-sm" id="btnAddDevice">По IP-адресу</button>
+            </div>
+          </div>
+          <div id="deviceList" class="device-list">
+            <div class="empty">Ленты не добавлены. Нажмите «Найти ленты».</div>
+          </div>
+        </div>
+
+        <div id="controlPanel" class="hidden">
+          <div class="card">
+            <div class="card-head"><h3>Текст на ленту</h3></div>
+
+            <label for="txtInput">Текст</label>
+            <input id="txtInput" type="text" maxlength="120" placeholder="С Новым годом, школа!">
+
+            <div class="grid-3">
+              <div>
+                <label for="txtEffect">Эффект</label>
+                <select id="txtEffect">
+                  <option value="0">Белый</option>
+                  <option value="1">Гирлянда</option>
+                  <option value="2" selected>Радуга</option>
+                  <option value="3">Снег</option>
+                </select>
+              </div>
+              <div>
+                <label for="txtSpeed">Скорость, пикс/с</label>
+                <input id="txtSpeed" type="number" min="5" max="300" value="45">
+              </div>
+              <div>
+                <label for="txtPause">Пауза, мс</label>
+                <input id="txtPause" type="number" min="0" max="10000" value="900">
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" id="btnShowNow">Показать сейчас</button>
+              <button class="btn" id="btnQueueAdd">В очередь</button>
+            </div>
+
+            <label class="mt">Очередь</label>
+            <div id="queueList" class="queue"><div class="empty sm">Очередь пуста.</div></div>
+            <div class="btn-row">
+              <button class="btn btn-primary btn-sm" id="btnQueueSend">Отправить очередь</button>
+              <button class="btn btn-sm" id="btnQueueClear">Очистить</button>
+            </div>
+
+            <div id="textMsg" class="msg"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Предпросмотр 1:1</h3><span class="hint" id="pvInfo">—</span></div>
+            <div class="preview-shell">
+              <canvas id="preview" width="96" height="8"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Демо-режим</h3></div>
+            <p class="hint">Встроенные сцены в памяти ленты. Работают без сервера.</p>
+            <div class="scenes">
+              <button class="scene" data-scene="0"><b>🎊</b><span>Поздравление</span><i>гирлянда</i></button>
+              <button class="scene" data-scene="1"><b>🌈</b><span>Новый год</span><i>радуга</i></button>
+              <button class="scene" data-scene="2"><b>❄️</b><span>Снег</span><i>холодный</i></button>
+              <button class="scene" data-scene="3"><b>🎄</b><span>Ёлка</span><i>белый</i></button>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary btn-sm" id="btnDemoAll">Все сцены</button>
+              <button class="btn btn-sm" id="btnDemoOff">Выключить</button>
+            </div>
+            <div id="demoMsg" class="msg"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Яркость и PIN ленты</h3></div>
+            <label for="brightRange">Яркость: <b id="brightVal">96</b> из 160</label>
+            <input id="brightRange" type="range" min="0" max="160" value="96">
+            <div class="btn-row">
+              <button class="btn btn-primary btn-sm" id="btnBright">Применить</button>
+            </div>
+
+            <label class="mt" for="devPin">PIN-код ленты</label>
+            <p class="hint">0000 — доступ без пароля. Забытый PIN сбрасывается только на самой ленте.</p>
+            <div class="btn-row">
+              <input id="devPin" type="text" maxlength="4" class="pin-input-sm" placeholder="0000">
+              <button class="btn btn-sm" id="btnDevPin">Сменить PIN</button>
+              <button class="btn btn-sm btn-danger" id="btnForget">Убрать ленту</button>
+            </div>
+            <div id="setMsg" class="msg"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= КАЛЕНДАРЬ ======================= -->
+      <section class="view" id="view-schedule">
+        <div class="card">
+          <div class="card-head">
+            <h3>Календарь действий</h3>
+            <button class="btn btn-primary btn-sm" id="btnNewTask">+ Новая задача</button>
+          </div>
+          <p class="hint">Задачи выполняются автоматически, пока работает сервер. Время — по часам компьютера.</p>
+          <div id="schedList" class="sched-list">
+            <div class="empty">Задач пока нет.</div>
+          </div>
+        </div>
+
+        <div class="card hidden" id="taskForm">
+          <div class="card-head"><h3 id="taskFormTitle">Новая задача</h3></div>
+
+          <label for="taskTitle">Название</label>
+          <input id="taskTitle" type="text" placeholder="Утреннее поздравление">
+
+          <div class="grid-2">
+            <div>
+              <label for="taskDevice">Лента</label>
+              <select id="taskDevice"></select>
+            </div>
+            <div>
+              <label for="taskTime">Время</label>
+              <input id="taskTime" type="time" value="08:00">
+            </div>
+          </div>
+
+          <label>Дни недели</label>
+          <div class="weekdays" id="weekdays">
+            <button data-d="1">Пн</button><button data-d="2">Вт</button>
+            <button data-d="3">Ср</button><button data-d="4">Чт</button>
+            <button data-d="5">Пт</button><button data-d="6">Сб</button>
+            <button data-d="0">Вс</button>
+          </div>
+
+          <label class="mt" for="taskText">Текст</label>
+          <input id="taskText" type="text" maxlength="120" placeholder="Доброе утро, школа!">
+
+          <div class="grid-2">
+            <div>
+              <label for="taskEffect">Эффект</label>
+              <select id="taskEffect">
+                <option value="0">Белый</option>
+                <option value="1">Гирлянда</option>
+                <option value="2" selected>Радуга</option>
+                <option value="3">Снег</option>
+              </select>
+            </div>
+            <div>
+              <label for="taskSpeed">Скорость, пикс/с</label>
+              <input id="taskSpeed" type="number" min="5" max="300" value="45">
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btnSaveTask">Сохранить задачу</button>
+            <button class="btn" id="btnCancelTask">Отмена</button>
+          </div>
+          <div id="taskMsg" class="msg"></div>
+        </div>
+      </section>
+
+      <!-- ======================= КОД ======================= -->
+      <section class="view" id="view-code">
+        <div class="card">
+          <div class="card-head">
+            <h3>Место для кода</h3>
+            <button class="btn btn-primary btn-sm" id="btnNewSnippet">+ Новый код</button>
+          </div>
+          <p class="hint">Команды ленты: TEXT:, EFFECT:, SPEED:, BRIGHT:, DEMO:, DEMON:, PIN:, STATUS, REBOOT.</p>
+
+          <div class="code-editor">
+            <div class="editor-head">
+              <input id="snippetTitle" type="text" placeholder="Название" class="title-input">
+              <button class="btn btn-primary btn-sm" id="btnSaveSnippet">Сохранить</button>
+            </div>
+            <div class="editor-body">
+              <div class="gutter" id="gutter">1</div>
+              <textarea id="snippetCode" spellcheck="false"
+placeholder="TEXT:С НОВЫМ ГОДОМ 2027!
+EFFECT:2
+SPEED:55"></textarea>
+            </div>
+            <div class="editor-foot">
+              <span class="hint" id="codeHint">Ctrl+Enter — отправить на ленту</span>
+              <button class="btn btn-primary btn-sm" id="btnRunCode">Отправить на ленту</button>
+            </div>
+          </div>
+          <div id="codeMsg" class="msg"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Сохранённые коды</h3></div>
+          <div id="snippetList" class="snippet-list">
+            <div class="empty">Сохранённых кодов нет.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= ОБНОВЛЕНИЯ ======================= -->
+      <section class="view" id="view-updates">
+        <div class="card">
+          <div class="card-head">
+            <h3>Обновления</h3>
+            <span class="badge">сервер v<span id="curVersion">3.0</span></span>
+          </div>
+          <p class="hint">Каталог версий прошивки и загрузка обновлений на ленту по Wi-Fi.</p>
+
+          <div class="update-form super-only">
+            <div class="grid-3">
+              <div>
+                <label for="upVersion">Версия</label>
+                <input id="upVersion" type="text" placeholder="3.1">
+              </div>
+              <div>
+                <label for="upTitle">Название</label>
+                <input id="upTitle" type="text" placeholder="Новогодние сцены">
+              </div>
+              <div>
+                <label for="upURL">Ссылка на .bin</label>
+                <input id="upURL" type="text" placeholder="http://192.168.1.100:8080/firmware/fw.bin">
+              </div>
+            </div>
+            <label for="upNotes">Что нового</label>
+            <textarea id="upNotes" rows="3" placeholder="Краткое описание изменений"></textarea>
+            <div class="btn-row">
+              <button class="btn btn-primary btn-sm" id="btnAddUpdate">Добавить в каталог</button>
+            </div>
+            <div id="upMsg" class="msg"></div>
+          </div>
+
+          <div id="updateList" class="update-list">
+            <div class="empty">Обновлений пока нет.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Загрузить прошивку на ленту</h3></div>
+          <p class="hint">Лента скачает файл по ссылке и перезагрузится. Не выключайте питание во время обновления.</p>
+          <div class="grid-2">
+            <div>
+              <label for="otaDevice">Лента</label>
+              <select id="otaDevice"></select>
+            </div>
+            <div>
+              <label for="otaURL">Ссылка на прошивку</label>
+              <input id="otaURL" type="text" placeholder="http://192.168.1.100:8080/firmware/fw.bin">
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="btnOTA">Обновить ленту</button>
+          </div>
+          <div id="otaMsg" class="msg"></div>
+        </div>
+      </section>
+
+      <!-- ======================= НАСТРОЙКИ ======================= -->
+      <section class="view" id="view-settings">
+        <div class="card">
+          <div class="card-head"><h3>Смена пароля</h3></div>
+          <label for="oldPass">Текущий пароль</label>
+          <input id="oldPass" type="password" autocomplete="current-password">
+          <label for="newPass">Новый пароль</label>
+          <input id="newPass" type="password" autocomplete="new-password">
+          <p class="hint">Не короче 6 символов.</p>
+          <div class="btn-row"><button class="btn btn-primary btn-sm" id="btnPass">Сменить пароль</button></div>
+          <div id="passMsg" class="msg"></div>
+        </div>
+
+        <div class="card super-only">
+          <div class="card-head"><h3>PIN-код приложения</h3></div>
+          <p class="hint">Требуется при входе в приложение и на сайт. По умолчанию 2358.</p>
+          <div class="btn-row">
+            <input id="appPin" type="text" maxlength="4" class="pin-input-sm" placeholder="2358">
+            <button class="btn btn-sm" id="btnAppPin">Сменить PIN</button>
+          </div>
+          <div id="pinMsg" class="msg"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>О системе</h3></div>
+          <dl class="kv">
+            <dt>Версия сервера</dt><dd>3.0</dd>
+            <dt>Версия прошивки</dt><dd>3.0</dd>
+            <dt>Экран</dt><dd>96 × 8 (3 панели 32×8)</dd>
+            <dt>Пикселей</dt><dd>768</dd>
+            <dt>Bluetooth-настройка</dt><dd>NY-BANNER, пароль 1234</dd>
+          </dl>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="btnDocs">Открыть инструкцию</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= АККАУНТЫ ======================= -->
+      <section class="view" id="view-accounts">
+        <div class="card">
+          <div class="card-head"><h3>Аккаунты</h3></div>
+          <p class="hint">Суперпользователь может всё. Оператор — только текст, календарь и код.</p>
+          <div id="accList" class="acc-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Новый аккаунт</h3></div>
+          <div class="grid-3">
+            <div>
+              <label for="accUser">Логин</label>
+              <input id="accUser" type="text" placeholder="operator1">
+            </div>
+            <div>
+              <label for="accPass">Пароль</label>
+              <input id="accPass" type="password" placeholder="от 6 символов">
+            </div>
+            <div>
+              <label for="accRole">Роль</label>
+              <select id="accRole">
+                <option value="operator">Оператор</option>
+                <option value="super">Суперпользователь</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row"><button class="btn btn-primary btn-sm" id="btnAddAcc">Создать</button></div>
+          <div id="accMsg" class="msg"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div id="modal" class="modal-back hidden">
+  <div class="modal">
+    <h3 id="mTitle">Заголовок</h3>
+    <p id="mDesc"></p>
+    <div id="mBody"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="mOk">OK</button>
+      <button class="btn" id="mCancel">Отмена</button>
+    </div>
+    <div id="mMsg" class="msg"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
